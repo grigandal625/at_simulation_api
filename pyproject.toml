@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "at_simulation_api"
-version = "0.1.0"
+version = "0.1.1"
 description = ""
 authors = ["Leonov Vladislav <vladleonov21032002@gmail.com>"]
 readme = "README.md"

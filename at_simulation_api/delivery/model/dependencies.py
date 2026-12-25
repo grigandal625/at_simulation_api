@@ -6,7 +6,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from at_simulation_api.client.auth_client import AuthClientSingleton
 from at_simulation_api.providers.model import get_model_service
 from at_simulation_api.repository.model.models.models import ModelMetaDB
+from at_simulation_api.service.model.models.transfer import ModelTransfer
 from at_simulation_api.service.model.service import ModelService
+from at_simulation_api.service.model.transfer_service import ModelTransferService
 
 bearer_scheme = HTTPBearer()
 
@@ -24,6 +26,21 @@ class IModelService(Protocol):
 
 
 _: IModelService = ModelService(..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
+
+
+class IModelTransferService(Protocol):
+    def export_model(self, model_id: int, user_id: int) -> ModelTransfer: ...
+
+    def import_model(self, user_id: int, data: ModelTransfer) -> int: ...
+
+    def merge_model(
+        self, model_id: int, user_id: int, data: ModelTransfer
+    ) -> int: ...
+
+
+_: IModelTransferService = ModelTransferService(  # type: ignore[arg-type, reportArgumentType]
+    ..., ..., ..., ..., ...
+)
 
 
 async def get_current_user(

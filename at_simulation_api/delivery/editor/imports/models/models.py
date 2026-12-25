@@ -6,13 +6,13 @@ from pydantic import BaseModel
 class PackageRequest(BaseModel):
     id: Optional[int] = None
     name: str
-    alias: str
+    alias: Optional[str] = None
 
 
 class ImportRequest(BaseModel):
     id: Optional[int] = None
     name: str
-    version: str
+    version: Optional[str] = None
     pkgs: Sequence[PackageRequest]
 
 

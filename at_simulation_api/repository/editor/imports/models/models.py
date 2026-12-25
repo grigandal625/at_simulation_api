@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -6,13 +6,13 @@ from pydantic import BaseModel
 class PackageDB(BaseModel):
     id: int
     name: str
-    alias: str
+    alias: Optional[str] = None
     import_id: int
 
 
 class ImportDB(BaseModel):
     id: int
     name: str
-    version: str
+    version: Optional[str] = None
     model_id: int
     packages: List[PackageDB]

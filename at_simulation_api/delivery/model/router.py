@@ -6,6 +6,7 @@ from at_simulation_api.delivery.core.models.models import (
 )
 from at_simulation_api.delivery.model.dependencies import (
     IModelService,
+    IModelTransferService,
     get_current_user,
 )
 from at_simulation_api.delivery.model.models.conversions import (
@@ -16,7 +17,11 @@ from at_simulation_api.delivery.model.models.models import (
     ModelMetaRequest,
     ModelMetasResponse,
 )
-from at_simulation_api.providers.model import get_model_service
+from at_simulation_api.providers.model import (
+    get_model_service,
+    get_model_transfer_service,
+)
+from at_simulation_api.service.model.models.transfer import ModelTransfer
 
 router = APIRouter(
     prefix="/models",
@@ -63,6 +68,29 @@ async def delete_model(
     return to_ObjectIDResponse(model_service.delete_model(model_id, user_id))
 
 
-# TODO: нужно придумать как не писать ID'шники, но сохранить связи
-# models / import
-# models / {model_id} / export
+@router.get("/{model_id}/export", response_model=ModelTransfer)
+async def export_model(
+    model_id: int,
+    user_id: int = Depends(get_current_user),
+    transfer_service: IModelTransferService = Depends(get_model_transfer_service),
+) -> ModelTransfer:
+    return transfer_service.export_model(model_id, user_id)
+
+
+@router.post("/import", response_model=ObjectIDResponse)
+async def import_model(
+    body: ModelTransfer,
+    user_id: int = Depends(get_current_user),
+    transfer_service: IModelTransferService = Depends(get_model_transfer_service),
+) -> ObjectIDResponse:
+    return to_ObjectIDResponse(transfer_service.import_model(user_id, body))
+
+
+@router.post("/{model_id}/import", response_model=ObjectIDResponse)
+async def import_model_to_existing(
+    model_id: int,
+    body: ModelTransfer,
+    user_id: int = Depends(get_current_user),
+    transfer_service: IModelTransferService = Depends(get_model_transfer_service),
+) -> ObjectIDResponse:
+    return to_ObjectIDResponse(transfer_service.merge_model(model_id, user_id, body))
