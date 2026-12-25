@@ -78,11 +78,10 @@ class ModelTransferService(metaclass=WrapMethodsMeta):
     def import_model(self, user_id: int, data: ModelTransfer) -> int:
         self._validate_unique_names(data)
         existing_names = {model.name for model in self._model_service.get_models(user_id)}
-        if data.name in existing_names:
-            raise BadRequestError(f"Model with name '{data.name}' already exists")
+        model_name = self._get_unique_model_name(data.name, existing_names)
 
         model_id = self._model_service.create_model(
-            ModelMetaDB(id=0, name=data.name, user_id=user_id)
+            ModelMetaDB(id=0, name=model_name, user_id=user_id)
         )
         self._apply_transfer(
             model_id=model_id,
@@ -91,6 +90,15 @@ class ModelTransferService(metaclass=WrapMethodsMeta):
             existing_imports=[],
         )
         return model_id
+
+    def _get_unique_model_name(self, base_name: str, existing_names: set[str]) -> str:
+        if base_name not in existing_names:
+            return base_name
+
+        suffix = 1
+        while f"{base_name} ({suffix})" in existing_names:
+            suffix += 1
+        return f"{base_name} ({suffix})"
 
     def merge_model(self, model_id: int, user_id: int, data: ModelTransfer) -> int:
         self._validate_unique_names(data)
