@@ -12,7 +12,7 @@ class IModelService(Protocol):
     def check_model_rights(self, model_id: int, user_id: int) -> None: ...
 
 
-_: IModelService = ModelService(..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
+_: IModelService = ModelService(..., ..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
 
 
 class IFileRepository(Protocol):

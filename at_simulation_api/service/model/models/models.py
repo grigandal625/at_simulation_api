@@ -1,8 +1,9 @@
 from typing import List
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from at_simulation_api.repository.editor.function.models.models import FunctionDB
+from at_simulation_api.repository.editor.imports.models.models import ImportDB
 from at_simulation_api.repository.editor.resource.models.models import (
     ResourceDB,
     ResourceTypeDB,
@@ -25,3 +26,4 @@ class Model(BaseModel):
     rules: List[RuleDB]
     template_usages: List[TemplateUsageDB]
     functions: List[FunctionDB]
+    imports: List[ImportDB] = Field(default_factory=list)

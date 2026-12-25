@@ -20,12 +20,14 @@ def get_model_service(
     resource_service=Depends(get_resource_service),
     template_service=Depends(get_template_service),
     function_service=Depends(get_function_service),
+    import_service=Depends(get_import_service),
 ) -> ModelService:
     return ModelService(
         model_rep,
         resource_service,
         template_service,
         function_service,
+        import_service,
     )
 
 

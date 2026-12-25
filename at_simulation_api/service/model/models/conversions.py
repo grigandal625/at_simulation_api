@@ -1,6 +1,7 @@
 from typing import List
 
 from at_simulation_api.repository.editor.function.models.models import FunctionDB
+from at_simulation_api.repository.editor.imports.models.models import ImportDB
 from at_simulation_api.repository.editor.resource.models.models import (
     ResourceDB,
     ResourceTypeDB,
@@ -18,6 +19,7 @@ def to_Model(
     templates: Templates,
     template_usages: List[TemplateUsageDB],
     functions: List[FunctionDB],
+    imports: List[ImportDB],
 ):
     return Model(
         meta=meta,
@@ -28,4 +30,5 @@ def to_Model(
         rules=templates.rules,
         template_usages=template_usages,
         functions=functions,
+        imports=imports,
     )

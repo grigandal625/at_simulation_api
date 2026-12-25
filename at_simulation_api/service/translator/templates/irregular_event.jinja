@@ -29,7 +29,7 @@ func (t *Template_{{ template_name }}) generator_func(generator_value, generator
 	{% if generator_type == "NORMAL" %}
 	min := generator_value - generator_dispersion
 	max := generator_value + generator_dispersion
-	randomValue := min + rand.Float64()*(max-min)
+	randomValue := min + randv2.Float64()*(max-min)
 	return int(math.Max(1, math.Round(randomValue)))
 
 	{% elif generator_type == "PRECISE" %}
@@ -38,16 +38,16 @@ func (t *Template_{{ template_name }}) generator_func(generator_value, generator
 	{% elif generator_type == "UNIFORM" %}
 	min := generator_value - generator_dispersion
 	max := generator_value + generator_dispersion
-	randomValue := min + rand.Float64()*(max-min)
+	randomValue := min + randv2.Float64()*(max-min)
 	return int(math.Max(1, math.Round(randomValue)))
 
 	{% elif generator_type == "EXPONENTIAL" %}
 	lambda := 1.0 / generator_value	
-	randomValue := rand.ExpFloat64() / lambda
+	randomValue := randv2.ExpFloat64() / lambda
 	return int(math.Max(1, math.Round(randomValue)))
 
 	{% elif generator_type == "GAUSSIAN" %}
-	randomValue := rand.NormFloat64()*generator_dispersion + generator_value
+	randomValue := randv2.NormFloat64()*generator_dispersion + generator_value
 	return int(math.Max(1, math.Round(randomValue)))
 
 	{% elif generator_type == "POISSON" %}
@@ -57,7 +57,7 @@ func (t *Template_{{ template_name }}) generator_func(generator_value, generator
 	l := math.Exp(-lambda)
 	for p > l {
 		k++
-		p *= rand.Float64()
+		p *= randv2.Float64()
 	}
 	return k
 

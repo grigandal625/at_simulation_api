@@ -25,7 +25,7 @@ class IModelService(Protocol):
     def delete_model(self, model_id: int, user_id: int) -> int: ...
 
 
-_: IModelService = ModelService(..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
+_: IModelService = ModelService(..., ..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
 
 
 class IModelTransferService(Protocol):

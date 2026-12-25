@@ -4,6 +4,7 @@ from at_simulation_api.core.errors import ForbiddenError, WrapMethodsMeta
 from at_simulation_api.repository.model.models.models import ModelMetaDB
 from at_simulation_api.service.model.dependencies import (
     IFunctionService,
+    IImportService,
     IModelRepository,
     IResourceService,
     ITemplateService,
@@ -19,11 +20,13 @@ class ModelService(metaclass=WrapMethodsMeta):
         resource_service: IResourceService,
         template_service: ITemplateService,
         function_service: IFunctionService,
+        import_service: IImportService,
     ) -> None:
         self._model_rep = model_rep
         self._resource_service = resource_service
         self._template_service = template_service
         self._function_service = function_service
+        self._import_service = import_service
 
     def check_model_rights(self, model_id: int, user_id: int) -> None:
         model = self._model_rep.get_model_meta(model_id)
@@ -53,7 +56,14 @@ class ModelService(metaclass=WrapMethodsMeta):
         templates = self._template_service.get_templates(model_id)
         template_usages = self._template_service.get_template_usages(model_id)
         functions = self._function_service.get_functions(model_id)
+        imports = self._import_service.get_imports(model_id)
 
         return to_Model(
-            meta, resource_types, resources, templates, template_usages, functions
+            meta,
+            resource_types,
+            resources,
+            templates,
+            template_usages,
+            functions,
+            imports,
         )

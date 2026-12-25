@@ -4,6 +4,7 @@ from jinja2 import Environment, FileSystemLoader, Template
 
 from at_simulation_api.service.model.models.models import Model
 from at_simulation_api.service.translator.function import trnsl_functions
+from at_simulation_api.service.translator.imports import trnsl_imports
 from at_simulation_api.service.translator.irregular_event import trnsl_irregular_events
 from at_simulation_api.service.translator.operation import trnsl_operations
 from at_simulation_api.service.translator.resource import trnsl_resources
@@ -24,6 +25,7 @@ template: Template = current_env.get_template(TEMPLATE_NAME)
 
 
 def trnsl_model(model: Model) -> str:
+    imports = trnsl_imports(model.imports)
     resource_types = trnsl_resource_types(model.resource_types)
     resources = trnsl_resources(model.resources, model.resource_types)
     functions = trnsl_functions(model.functions)
@@ -43,6 +45,7 @@ def trnsl_model(model: Model) -> str:
     )
 
     rendered_template = template.render(
+        imports=imports,
         resource_types=resource_types,
         resources=resources,
         functions=functions,

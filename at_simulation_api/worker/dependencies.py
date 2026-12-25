@@ -20,7 +20,7 @@ class IModelService(Protocol):
     def get_models(self, user_id: int) -> List[ModelMetaDB]: ...
 
 
-_: IModelService = ModelService(..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
+_: IModelService = ModelService(..., ..., ..., ..., ...)  # type: ignore[arg-type, reportArgumentType]
 
 
 class IAuthClient(Protocol):
